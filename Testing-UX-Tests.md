@@ -1,7 +1,7 @@
 # Accessibility Log
  
 **Tool used:** WAVE Evaluation Tool (browser extension)  
-**Page tested:** Trends (`/trends`)  
+**Page tested:** Trends (`/trends`) version 1 
 **Tested by:** P2  
 **Standard checked against:** WCAG 2.1  
  
@@ -146,7 +146,7 @@ nav a {
 |---|---|
 | 🔴 Errors (Level A) | 0 |
 | 🔴 Contrast Errors | 0 |
-| 🟡 Alerts | 0 |
+| 🟡 Alerts | 1 |
  
 ### Screenshot - Post-fix
  
