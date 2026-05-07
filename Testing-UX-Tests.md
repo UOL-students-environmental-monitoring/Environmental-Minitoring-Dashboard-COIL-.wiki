@@ -183,9 +183,7 @@ The tester was given free, unguided use of the Trends page for 5 minutes with no
 
 ### Webpage at Time of Test
 
-_[embed or link `docs/wireframes/trends-v1.png` here]_
-
-
+<img width="1919" height="824" alt="Screenshot 2026-05-07 155213" src="https://github.com/user-attachments/assets/44c7516f-f6c4-4317-9a31-befb91b98732" />
 
 ### Actions Taken
 
