@@ -10,13 +10,13 @@ Agreed environmental focus: Livestock welfare monitoring (heat stress, low activ
  
 Key stakeholders:
 
-• Tom Hargreaves — farmer needing at-a-glance field-ready information (see [Personas](#requirementspersonas))
+• Tom Hargreaves — farmer needing at-a-glance field-ready information
 
-• Priya Nair — field officer needing multi-site oversight and reporting (see [Personas](#requirementspersonas))
+• Priya Nair — field officer needing multi-site oversight and reporting
 
-• Sipho Nkosi — security manager needing real-time breach and flee alerts (see [Personas](#requirementspersonas))
+• Sipho Nkosi — security manager needing real-time breach and flee alerts
 
-• Dr. Sarah van de Merwe — veterinarian needing health-focused trend data (see [Personas](#requirementspersonas))
+• Dr. Sarah van de Merwe — veterinarian needing health-focused trend data
  
 Scope contributions by role:
 • P1 — dashboard scope (live readings panel, status indicator, mobile layout)
