@@ -1,24 +1,35 @@
-Persona 1 - Tom Hargreaves, 58, Arable & Livestock Farmer
-Tom runs a mid-sized farm in rural Yorkshire with a herd of 200 beef cattle.
-He's been farming his whole life and is skeptical of new technology, preferring to trust his own experience and instincts.
-He does own a smartphone but mostly uses it for calls and occasionally checking the weather. 
-His main concern during summer is heat stress in his cattle, and during winter he worries about waterlogged grazing fields
-making conditions dangerous for the animals. Tom doesn't have time to sit in front of a computer — he needs information fast, 
-ideally at a glance while he's out in the field. He doesn't want graphs or technical readings, 
-just a clear signal telling him whether conditions are safe, borderline, or dangerous for his herd right now.
-
-Frustrations: Overly technical interfaces, information that requires interpretation, anything that only works on a desktop.
-
-
-
-Persona 2 - Priya Nair, 29, Agricultural Field Officer
-Priya works for a regional farming advisory body and is responsible for monitoring environmental conditions across 15 different 
-farms in her area. She visits farms regularly but also needs to monitor conditions remotely between visits. She's comfortable with 
-technology and regularly uses data tools in her work. Her job requires her to identify farms that may be at risk and prioritise 
-where to send support — for example, flagging farms with persistently high soil moisture that could indicate a disease risk to 
-livestock such as liver fluke. She needs to compare conditions across multiple sites, review historical trends, and produce 
-written reports for her organisation. Currently she does this manually by emailing farmers and collating spreadsheets, 
-which is time-consuming and unreliable.
-
-Frustrations: No multi-site overview, inability to filter by date or location, having to chase farmers individually for readings, 
-no export functionality.
+[COIL Summary & Scope]
+ 
+> Owners: All team members | Created: Week 1
+ 
+This project is a full-stack environmental monitoring system for livestock farm management, built as part of the COMP2850 COIL (Collaborative Online International Learning) programme.
+ 
+The system monitors conditions critical to livestock welfare — GPS location, accelerometer-based movement activity, and ambient temperature — across multiple herds and farm sites. It surfaces real-time readings, historical trends, severity-graded alerts, and a reporting portal with CSV export.
+ 
+Agreed environmental focus: Livestock welfare monitoring (heat stress, low activity, geofence breaches, flee events)
+ 
+Key stakeholders:
+• Tom Hargreaves — farmer needing at-a-glance field-ready information (see [Personas](#requirementspersonas))
+• Priya Nair — field officer needing multi-site oversight and reporting (see [Personas](#requirementspersonas))
+• Sipho Nkosi — security manager needing real-time breach and flee alerts (see [Personas](#requirementspersonas))
+• Dr. Sarah van de Merwe — veterinarian needing health-focused trend data (see [Personas](#requirementspersonas))
+ 
+Scope contributions by role:
+• P1 — dashboard scope (live readings panel, status indicator, mobile layout)
+• P2 — charting scope (metrics charted, time ranges, library choice)
+• P3 — data scope (sensor fields, storage, validation, API)
+• P4 — alert scope (threshold rules, severity levels, alert types)
+• P5 — reporting scope (filters, summaries, CSV export)
+ 
+Tech stack summary:
+ 
+| Layer | Technology |
+|-------|-----------|
+| Backend | Kotlin + Ktor + Gradle |
+| Frontend | HTML / CSS / JavaScript (ES Modules) — served by Ktor as static assets |
+| Charts | Chart.js (CDN) |
+| Database | H2 in-memory (dev) / PostgreSQL (prod) via Exposed ORM |
+| Linting | Detekt + KtLint |
+| CI/CD | GitHub Actions |
+| Testing | JUnit |
+| Accessibility | WCAG 2.1 Level AA — axe / WAVE every sprint |
