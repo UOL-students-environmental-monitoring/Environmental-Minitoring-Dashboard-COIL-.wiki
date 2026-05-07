@@ -9,9 +9,13 @@ The system monitors conditions critical to livestock welfare — GPS location, a
 Agreed environmental focus: Livestock welfare monitoring (heat stress, low activity, geofence breaches, flee events)
  
 Key stakeholders:
+
 • Tom Hargreaves — farmer needing at-a-glance field-ready information (see [Personas](#requirementspersonas))
+
 • Priya Nair — field officer needing multi-site oversight and reporting (see [Personas](#requirementspersonas))
+
 • Sipho Nkosi — security manager needing real-time breach and flee alerts (see [Personas](#requirementspersonas))
+
 • Dr. Sarah van de Merwe — veterinarian needing health-focused trend data (see [Personas](#requirementspersonas))
  
 Scope contributions by role:
