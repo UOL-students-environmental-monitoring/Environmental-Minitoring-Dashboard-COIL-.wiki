@@ -7,7 +7,7 @@
  
 ---
  
-## Test Run 1 — Trends Page (pre-fix)
+## Test Run 1 - Trends Page (pre-fix)
  
 **URL tested:** `http://localhost:8080/trends`  
 **Server state:** Running locally with seeded database  
@@ -34,18 +34,20 @@
  
 | # | Icon | WCAG Level | Element / Location | Issue Description | Fix Applied | Status |
 |---|---|---|---|---|---|---|
-| 1 | 🔴 Error | A | Download button (`#download-btn`) | **Empty form label** — the button has no accessible text label that a screen reader can announce. The icon inside it has no `alt` text or `aria-label`. | Add `aria-label="Download readings"` to the button element in `trends.html` | Open |
-| 2 | 🔴 Contrast | AA | "Last 7 days" toggle button (selected state) | **Very low contrast** — white text on the blue selected background does not meet the 4.5:1 contrast ratio required by WCAG AA. | Darken the selected button background colour in `trends.css` from `#3498db` to `#1a6aa8` | Open |
-| 3 | 🔴 Contrast | AA | "Full month" toggle button (unselected state) | **Very low contrast** — blue text (`#3498db`) on white background fails the 4.5:1 ratio. | Darken the unselected button text colour in `trends.css` to `#1a6aa8` | Open |
-| 4 | 🔴 Contrast | AA | Nav bar — "Alerts" button | **Very low contrast** — light text on the dark nav background does not meet contrast requirements. | Ensure nav link text colour is pure white (`#ffffff`) with sufficient background contrast in `trends.css` | Open |
-| 5 | 🔴 Contrast | AA | Nav bar — "Portal" button | **Very low contrast** — same issue as "Alerts" button above. | Same fix as above — verify nav link colours in `trends.css` | Open |
-| 6 | 🟡 Alert | AA | "Activity Overview" heading | **Orphaned form label** — a `<label>` element exists that is not programmatically linked to any form control, or a heading/label is not associated correctly. | Check that all `<label for="...">` values exactly match the `id` of their corresponding `<select>` or input element in `trends.html` | Open |
+| 1 | 🔴 Error | A | Download button (`#download-btn`) | **Empty form label** - the button has no accessible text label that a screen reader can announce. The icon inside it has no `alt` text or `aria-label`. | Add `aria-label="Download readings"` to the button element in `trends.html` | Open |
+| 2 | 🔴 Contrast | AA | "Last 7 days" toggle button (selected state) | **Very low contrast** - white text on the blue selected background does not meet the 4.5:1 contrast ratio required by WCAG AA. | Selected toggle: #3498db → #1a6aa8 (~5.1:1 ratio, passes AA) | Open |
+| 3 | 🔴 Contrast | AA | "Full month" toggle button (unselected state) | **Very low contrast** - blue text (`#3498db`) on white background fails the 4.5:1 ratio. | Unselected toggle text/border: #3498db → #1a6aa8 (same ratio) | Open |
+| 4 | 🔴 Contrast | AA | Nav bar - "Alerts" button | **Very low contrast** - light text on the dark nav background does not meet contrast requirements. |  Nav links: color: white → color: #ffffff WAVE can fail to resolve the white keyword when the parent uses a transparent background, so an explicit hex is more reliable | Open |
+| 5 | 🔴 Contrast | AA | Nav bar - "Portal" button | **Very low contrast** - same issue as "Alerts" button above. | Nav links: color: white → color: #ffffff WAVE can fail to resolve the white keyword when the parent uses a transparent background, so an explicit hex is more reliable | Open |
+| 6 | 🟡 Alert | AA | "Activity Overview" heading | **Orphaned form label** - a `<label>` element exists that is not programmatically linked to any form control, or a heading/label is not associated correctly. | Replaced the orphaned <label>&nbsp</label> with <span aria-hidden="true"> - a <label> with no for attribute is invisible to screen readers but still flagged by WAVE; the <span> serves the same visual alignment purpose without the error | Open |
  
 ---
  
-### Screenshot — Pre-fix
+### Screenshot - Pre-fix
  
 <!-- Paste your WAVE screenshot here (drag and drop the image into the GitHub Wiki editor) -->
+<img width="1905" height="946" alt="Screenshot 2026-05-07 093105" src="https://github.com/user-attachments/assets/0525550c-de74-4be2-aec6-de8529f11450" />
+
 
 ---
  
@@ -59,7 +61,7 @@
  
 ## Fixes To Apply
  
-### Fix 1 — Empty form label on Download button (`trends.html`)
+### Fix 1 - Empty form label on Download button (`trends.html`)
  
 The Download button contains an icon with no text a screen reader can read.
  
@@ -70,12 +72,13 @@ The Download button contains an icon with no text a screen reader can read.
  
 **After:**
 ```html
-<button id="download-btn" aria-label="Download readings as selected format">Download</button>
+<span class="control-label-spacer" aria-hidden="true"></span>
+<button id="download-btn" class="download-btn" aria-label="Download readings as selected format">Download</button>
 ```
  
 ---
  
-### Fix 2 — Contrast on toggle buttons (`trends.css`)
+### Fix 2 - Contrast on toggle buttons (`trends.css`)
  
 The selected (blue) and unselected toggle button colours both fail the WCAG AA 4.5:1 contrast ratio.
  
@@ -94,37 +97,45 @@ The selected (blue) and unselected toggle button colours both fail the WCAG AA 4
 **After:**
 ```css
 .toggle-group button {
-    border: 1px solid #1a6aa8;  /* darkened from #3498db */
-    color: #1a6aa8;              /* darkened from #3498db — passes 4.5:1 on white */
+    padding: 8px 18px;
+    /* #1a6aa8 instead of the original #3498db, the lighter blue only gave ~2.9:1 contrast
+       against white, which fails WCAG AA (needs 4.5:1). #1a6aa8 gives ~5.1:1. */
+    border: 1px solid #1a6aa8;
+    background-color: white;
+    color: #1a6aa8;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-right: -1px; /* overlaps the shared border between buttons */
 }
 .toggle-group button.selected {
-    background-color: #1a6aa8;  /* darkened from #3498db — white text passes on this */
-    color: white;
-}
-```
+    /* same #1a6aa8 fix white text on the darker blue gives ~5.1:1 contrast ratio */
+    background-color: #1a6aa8;
+    border-color: #1a6aa8;
+    color: #ffffff;
+}```
  
 ---
  
-### Fix 3 — Orphaned form label (`trends.html`)
+### Fix 3 - White Keyword Resolution (`trends.css`)
  
-Check every `<label for="...">` matches its input `id` exactly.
+Light text on the Dark nav background does not meet contrast requirements.
  
-```html
-<!-- Correct — for and id match -->
-<label for="site-select">Site</label>
-<select id="site-select">...</select>
- 
-<label for="month-select">Month</label>
-<select id="month-select">...</select>
- 
-<label for="param-select">Parameter</label>
-<select id="param-select">...</select>
- 
-<label for="format-select">Format</label>
-<select id="format-select">...</select>
+```css
+nav a {
+    text-decoration: none;
+    /* explicit hex instead of the keyword "white", WAVE cannot always resolve
+       the keyword when the parent background is transparent, causing false contrast failures */
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background-color 0.2s;
+}
 ```
 
-## Test Run 2 — Trends Page (post-fix)
+## Test Run 2 - Trends Page (post-fix)
  
 **URL tested:** `http://localhost:8080/trends`  
  
@@ -136,8 +147,10 @@ Check every `<label for="...">` matches its input `id` exactly.
 | 🔴 Contrast Errors | 0 |
 | 🟡 Alerts | 0 |
  
-### Screenshot — Post-fix
+### Screenshot - Post-fix
  
 <!-- Paste your WAVE screenshot after fixes here showing zero red errors -->
+<img width="1904" height="943" alt="image" src="https://github.com/user-attachments/assets/0c959564-ae5d-4fad-86b9-476196cfd81e" />
+
  
 > ✅ Zero Level A errors confirmed — Trends page cleared for merge to test/main.
