@@ -192,8 +192,9 @@ The tester was given free, unguided use of the Trends page for 5 minutes with no
 | UI perceived as low-effort / unappealing | Researched modern user interfaces that abide by WAVE rules and implemented it in trends.css |
 
 ### Webpage after Time of Test
-<img width="1919" height="799" alt="Screenshot 2026-05-07 162207" src="https://github.com/user-attachments/assets/09809ead-6a1a-4a11-a739-685544b15eb2" />
-<img width="1919" height="799" alt="Screenshot 2026-05-07 162207" src="https://github.com/user-attachments/assets/09809ead-6a1a-4a11-a739-685544b15eb2" />
+
+<img width="1919" height="799" alt="Screenshot 2026-05-07 162207" src="https://github.com/user-attachments/assets/0be72477-4d1d-4011-b426-ff20cb60bc22" />
+
 
 ### Reflection
 
