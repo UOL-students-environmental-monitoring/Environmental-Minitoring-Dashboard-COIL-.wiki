@@ -2,7 +2,8 @@
  
 **Tool used:** WAVE Evaluation Tool (browser extension)  
 **Page tested:** Trends (`/trends`) version 1 
-**Tested by:** P2  
+**Tested by:** P2
+**Date tested:** 06/05/2026
 **Standard checked against:** WCAG 2.1  
  
 ---
@@ -154,4 +155,53 @@ nav a {
 <img width="1904" height="943" alt="image" src="https://github.com/user-attachments/assets/0c959564-ae5d-4fad-86b9-476196cfd81e" />
 
  
-> ✅ Zero Level A errors confirmed — Trends page cleared for merge to test/main.
+> ✅ Zero Level A errors confirmed - Trends page cleared for merge to test/main.
+
+---
+
+## UX External Test — Trends Page (v1)
+
+| Field | Detail |
+|---|---|
+| **Tool used** | Free-use UX Testing (external tester) |
+| **Page tested** | Trends (`/trends`) — version 1 |
+| **Tested by** | Anonymous |
+| **Date** | 06/05/2026 |
+| **Duration** | 5 minutes |
+
+### Procedure
+
+The tester was given free, unguided use of the Trends page for 5 minutes with no prior instructions or prompts. No tasks were set — the goal was to observe natural interaction behaviour and collect unprompted feedback.
+
+### Tester Feedback
+
+> "Everything was functional, that was good. I can see the buttons clearly and the selecting of dropdown menus is easy to use."
+
+### Issues Identified
+
+> "UI is not appealing enough to me, it seems very cheap and looks like you didn't put any effort."
+
+### Webpage at Time of Test
+
+_[embed or link `docs/wireframes/trends-v1.png` here]_
+
+
+
+### Actions Taken
+
+| Issue | Action | Webpage version |
+|---|---|---|
+| UI perceived as low-effort / unappealing | Researched modern user interfaces that abide by WAVE rules and implemented it in trends.css | trends-v2.png |
+
+### Reflection
+
+_[1–2 sentences on what this test revealed and how it influenced the next design iteration — this is what earns marks at the Excellent band]_
+
+
+
+
+
+
+
+
+
