@@ -134,8 +134,11 @@ Stubs must exist by end of Week 1. P2 writes minimum 2, P4 writes minimum 2, P5 
 Example stories to guide format:
  
 • P2 / Priya: When I need to review conditions across multiple farms this week, I want to filter the chart by site and date range, so I can identify which farms are showing concerning trends without visiting each one.
+
 • P4 / Sipho: When a perimeter fence breach is detected at night, I want to receive an immediate alert with GPS coordinates, so I can dispatch my team to intercept the intruder quickly.
+
 • P4 / Dr. van de Merwe: When I'm driving to a farm, I want to filter the alerts panel to health events only, so I can review low-activity flags without wading through security notifications.
+
 • P5 / Priya: When I need to submit my monthly advisory report, I want to export filtered cross-site data as a CSV, so I can include it in my organisation's records without manually copying values.
  
 ---
