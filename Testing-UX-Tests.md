@@ -180,6 +180,7 @@ The tester was given free, unguided use of the Trends page for 5 minutes with no
 ### Issues Identified
 
 > "UI is not appealing enough to me, it seems very cheap and looks like you didn't put any effort."
+> "UI shows a portal button in the navigation bar, but when I click on it, nothing happens."
 
 ### Webpage at Time of Test
 
@@ -188,8 +189,9 @@ The tester was given free, unguided use of the Trends page for 5 minutes with no
 ### Actions Taken
 
 | Issue | Action |
-|---|---|---|
+|---|---|
 | UI perceived as low-effort / unappealing | Researched modern user interfaces that abide by WAVE rules and implemented it in trends.css |
+| Redundant Portal button | Removed <a href="/static/portal.html">Portal</a> |
 
 ### Webpage after Time of Test
 
@@ -198,8 +200,7 @@ The tester was given free, unguided use of the Trends page for 5 minutes with no
 
 ### Reflection
 
-_[1–2 sentences on what this test revealed and how it influenced the next design iteration — this is what earns marks at the Excellent band]_
-
+This test revealed redundancies in UI that are very easy to miss and that the client always comes first. If the UI is not attracting customers, then its useability is pointless. In further iterations I will be ensuring the CSS aspect of the webpage abides by WAVE rules and is constantly checked by an external.
 
 
 
