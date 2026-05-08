@@ -25,9 +25,9 @@ This is the first dashboard wireframe for the main landing page.
 
 Initial direction:
 
-- Top-level dashboard layout with the main monitoring view visible immediately
-- Space for key livestock status information without overloading the page
-- A base structure that could later be tightened after implementation and UX feedback
+- Focused trends dashboard showing livestock activity and environmental monitoring over time
+- Dropdown-driven filtering for parameter selection and timeframe comparison (7 days vs 30 days)
+- Graph-first layout designed to support historical analysis and pattern recognition without cluttering the interface
 
 ### v1
 
@@ -37,9 +37,9 @@ This is the first trends wireframe for the main trends page.
 
 Initial direction:
 
-- Top-level dashboard layout with the main monitoring view visible immediately
-- Space for key livestock status information without overloading the page
-- A base structure that could later be tightened after implementation and UX feedback
+- Focused trends dashboard showing livestock activity and environmental monitoring over time
+- Dropdown-driven filtering for parameter selection and timeframe comparison (7 days vs 30 days)
+- Graph-first layout designed to support historical analysis and pattern recognition without cluttering the interface
 
 ### v2
 
@@ -49,16 +49,15 @@ This is the second trends wireframe for the main trends page.
 
 Initial direction:
 
-- Top-level dashboard layout with the main monitoring view visible immediately
-- Space for key livestock status information without overloading the page
-- A base structure that could later be tightened after implementation and UX feedback
+- Visualizes temporal livestock and environmental metrics in a dedicated dashboard
+- Supports dynamic parameter selection and 7/30-day timeframe comparisons
+- Able to download readings in preferred format, CSV or HTML
 
 ## Every Wireframe Should Explain
 
 - Colour choices and contrast reasoning
 - Keyboard navigation notes
 - Font sizing choices
-<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/40022bac-e128-4202-847e-b9108ba05d77" />
 
 - Severity placement for alerts
 - Interaction reasoning where a screen has filters or exports
