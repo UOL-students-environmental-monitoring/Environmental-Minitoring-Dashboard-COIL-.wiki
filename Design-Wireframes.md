@@ -1,4 +1,4 @@
-![alt](url)# Wireframes
+![alt](url)![alt](url)# Wireframes
 
 This page tracks the visual thinking behind each major screen. Old versions should stay visible so we can show how the interface improved, not pretend the first draft was perfect.
 
@@ -33,7 +33,7 @@ Initial direction:
 
 This is the first trends wireframe for the main trends page.
 
-[Trends-wireframe-v1](file:///C:/Users/knngu/OneDrive/Documents/Python%20projects/Year%202%20Final%20Project/Personas,%20Wireframes%20and%20Diagrams/Screenshot%202026-05-08%20141659.png)
+![alt](file:///C:/Users/knngu/OneDrive/Documents/Python%20projects/Year%202%20Final%20Project/Personas,%20Wireframes%20and%20Diagrams/Screenshot%202026-05-08%20141659.png)
 
 Initial direction:
 
