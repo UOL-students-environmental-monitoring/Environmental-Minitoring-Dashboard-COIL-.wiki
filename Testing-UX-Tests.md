@@ -237,7 +237,7 @@ This test revealed redundancies in UI that are very easy to miss and that the cl
 
 ## Screenshot Pre-fix
 
-
+<img width="1080" height="615" alt="B31EED8A-46F1-4E7A-AE82-45CCA4794CC8" src="https://github.com/user-attachments/assets/f5a39d84-8025-4fa0-bb5c-b8fdc5e68ac1" />
 
 ## Fixes To Apply
 
@@ -282,6 +282,7 @@ This will allow Timestamps and siteID's to be more visible meeting WCAG requirem
 
 ### Screenshot - Post-fix
 
+<img width="1080" height="573" alt="2E9BCEF6-194D-46A2-AC2B-A45CD897DE9A" src="https://github.com/user-attachments/assets/ef65d063-7ff3-4f9a-b8aa-96054b57c937" />
 
 > ✅ Zero Level A errors confirmed - ALerts page cleared for merge to test/main.
 
