@@ -35,7 +35,7 @@ User Story: This directly links to user story 1, Tom. Explained in image.
 
 This is the second dashboard wireframe revision for the main landing page.
 
-![Dashboard wireframe v2](V2 wireframe.png)
+![Dashboard wireframe v2](dashboard-wireframe-v2.png)
 
 What changed:
 
@@ -79,7 +79,7 @@ User Story: This directly links to user story 6, Priya. Explained in image.
 
 This is the first alerts wireframe for the alerts page.
 
-![Alerts wireframe v1](alerts v1.jpeg)
+![Alerts wireframe v1](alerts-wireframe-v1.jpeg)
 
 Initial direction:
 
@@ -91,7 +91,7 @@ Initial direction:
 
 This is the second alerts wireframe revision for the alerts page.
 
-![Alerts wireframe v2](alerts v2.jpeg)
+![Alerts wireframe v2](alerts-wireframe-v2.jpeg)
 
 What changed:
 
