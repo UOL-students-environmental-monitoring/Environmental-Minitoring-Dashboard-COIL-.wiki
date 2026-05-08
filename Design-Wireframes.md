@@ -33,7 +33,7 @@ Initial direction:
 
 This is the first trends wireframe for the main trends page.
 
-<img width="1310" height="508" alt="image" src="https://github.com/user-attachments/assets/959d502b-3db5-4f8f-9f4b-d1e170466f4f" />
+![alt](url)
 
 Initial direction:
 
