@@ -29,6 +29,18 @@ Initial direction:
 - Space for key livestock status information without overloading the page
 - A base structure that could later be tightened after implementation and UX feedback
 
+### v1
+
+This is the first trends wireframe for the main trends page.
+
+<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/a6bdbf4b-70da-43c8-a886-62fd354d017b"/>
+
+Initial direction:
+
+- Top-level dashboard layout with the main monitoring view visible immediately
+- Space for key livestock status information without overloading the page
+- A base structure that could later be tightened after implementation and UX feedback
+
 ## Every Wireframe Should Explain
 
 - Colour choices and contrast reasoning
