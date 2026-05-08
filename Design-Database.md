@@ -8,8 +8,20 @@ This page tracks the schema versions rather than pretending the schema appeared 
 
 | Version | File | Notes |
 | --- | --- | --- |
-| v1 | `docs/diagrams/schema-v1.png` | Initial schema |
-| v2 | `docs/diagrams/schema-v2.png` | Updated after implementation changes |
+| v1 | `coildb-schema-v1.png` | Base COIL database schema exported from `COILDb.pdf` |
+| v2 | `coildb-schema-v2.png` | Relationship-labelled schema exported from `COILDb.pdf` |
+
+## v1
+
+This first version shows the core table structure and the main site-to-log relationships.
+
+![COIL database schema v1](coildb-schema-v1.png)
+
+## v2
+
+This second version keeps the same schema shape but makes the foreign-key relationships explicit, which is more useful when explaining how `Sites` connects to the log and alert tables.
+
+![COIL database schema v2](coildb-schema-v2.png)
 
 ## What Each Schema Version Should Make Clear
 
