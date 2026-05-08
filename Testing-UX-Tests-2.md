@@ -22,7 +22,6 @@ The tester was given free, unguided use of the Dashboard page for a short sessio
 
 ### Webpage at Time of Test
 
-<!-- Paste the screenshot of the dashboard page here as it looked during the test -->
 <img width="1709" height="982" alt="Screenshot 2026-05-08 at 11 59 02 am" src="https://github.com/user-attachments/assets/d4f18dd2-7683-4416-be32-e03ff1382121" />
 
 ### Actions Taken
@@ -33,7 +32,6 @@ The tester was given free, unguided use of the Dashboard page for a short sessio
 
 ### Webpage After Changes
 
-<!-- Paste the screenshot of the dashboard page after changes here -->
 <img width="1708" height="983" alt="Screenshot 2026-05-08 at 12 03 54 pm" src="https://github.com/user-attachments/assets/5410b782-a95d-44d1-83cd-33bc013d2555" />
 
 
