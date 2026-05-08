@@ -1,4 +1,4 @@
-# Wireframes
+![alt](url)# Wireframes
 
 This page tracks the visual thinking behind each major screen. Old versions should stay visible so we can show how the interface improved, not pretend the first draft was perfect.
 
@@ -33,7 +33,8 @@ Initial direction:
 
 This is the first trends wireframe for the main trends page.
 
-<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/a6bdbf4b-70da-43c8-a886-62fd354d017b"/>
+<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/7c483827-7dea-4a14-bfc0-0de14e0ad83f" />
+
 
 Initial direction:
 
