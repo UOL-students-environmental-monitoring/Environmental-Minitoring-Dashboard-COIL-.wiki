@@ -15,6 +15,20 @@ Never delete older wireframe versions. Save updates as `v2`, `v3`, and so on, th
 | Alerts panel | P4 | `docs/wireframes/alerts-vN.png` | v1 in Week 1, then later revisions |
 | Reporting portal | P5 | `docs/wireframes/portal-vN.png` | v1 in Week 1, then later revisions |
 
+## Dashboard
+
+### v1
+
+This is the first dashboard wireframe for the main landing page.
+
+![Dashboard wireframe v1](dashboard-wireframe-v1.png)
+
+Initial direction:
+
+- Top-level dashboard layout with the main monitoring view visible immediately
+- Space for key livestock status information without overloading the page
+- A base structure that could later be tightened after implementation and UX feedback
+
 ## Every Wireframe Should Explain
 
 - Colour choices and contrast reasoning
