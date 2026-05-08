@@ -35,7 +35,7 @@ User Story: This directly links to user story 1, Tom. Explained in image.
 
 This is the first trends wireframe for the main trends page.
 
-![alt](url)
+<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/dd4fa18d-c063-4ca8-bde0-e27d763459c5" />
 
 Initial direction:
 
@@ -49,7 +49,7 @@ User Story: This directly links to user story 3, Priya. Explained in image.
 
 This is the second trends wireframe for the main trends page.
 
-![alt](url)
+<img width="1536" height="541" alt="Screenshot 2026-05-08 141722" src="https://github.com/user-attachments/assets/a4d76858-4248-4687-a4e8-969f206409b0" />
 
 Initial direction:
 
