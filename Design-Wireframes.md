@@ -53,6 +53,8 @@ Initial direction:
 - Supports dynamic parameter selection and 7/30-day timeframe comparisons
 - Able to download readings in preferred format, CSV or HTML
 
+User Story: This directly links to user story 6.
+
 ## Every Wireframe Should Explain
 
 - Colour choices and contrast reasoning
