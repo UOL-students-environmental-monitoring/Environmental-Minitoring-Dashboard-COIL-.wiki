@@ -129,16 +129,18 @@ The following sequence shows what happens when a new reading arrives, from recei
 evaluation. This is the most important flow in the system — getting it right is what makes
 the dashboard, alert panel, and trend charts all work correctly.
 
-POST /readings  →  Routing.kt  →  ReadingsRoute
-ReadingsRoute calls ValidationService.validate(reading)
-├── If invalid → return 400 with specific error message (no storage)
-└── If valid  → continue
-ReadingsRoute calls ReadingsService.store(reading)
-ReadingsRoute calls AlertEngine.evaluate(reading)
-├── For each AlertRule: does this reading cross the threshold?
-├── If yes → AlertEngine writes AlertEvent to database
-└── If no  → nothing logged
-ReadingsRoute returns 201 Created
+```text
+1. POST /readings  →  Routing.kt  →  ReadingsRoute
+2. ReadingsRoute calls ValidationService.validate(reading)
+   ├── If invalid → return 400 with specific error message (no storage)
+   └── If valid  → continue
+3. ReadingsRoute calls ReadingsService.store(reading)
+4. ReadingsRoute calls AlertEngine.evaluate(reading)
+   ├── For each AlertRule: does this reading cross the threshold?
+   ├── If yes → AlertEngine writes AlertEvent to database
+   └── If no  → nothing logged
+5. ReadingsRoute returns 201 Created
+```
 
 **Why validation runs before storage:** A reading that fails validation must not reach the
 database or the alert engine. If bad data were stored first and rejected later, it would
