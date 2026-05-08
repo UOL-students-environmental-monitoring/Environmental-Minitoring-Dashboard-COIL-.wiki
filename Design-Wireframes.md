@@ -33,8 +33,7 @@ Initial direction:
 
 This is the first trends wireframe for the main trends page.
 
-<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/7c483827-7dea-4a14-bfc0-0de14e0ad83f" />
-
+[Trends-wireframe-v1](file:///C:/Users/knngu/OneDrive/Documents/Python%20projects/Year%202%20Final%20Project/Personas,%20Wireframes%20and%20Diagrams/Screenshot%202026-05-08%20141659.png)
 
 Initial direction:
 
