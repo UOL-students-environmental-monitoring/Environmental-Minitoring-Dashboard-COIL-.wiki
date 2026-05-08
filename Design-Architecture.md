@@ -34,14 +34,15 @@ The decision is recorded in [`Design/Tech-Decisions`](../Design/Tech-Decisions).
 
 ## High-Level Shape
 
+```text
 Browser (Tom / Priya / Sipho / Dr. Sarah)
-│
-│  HTTP requests (GET /readings, GET /alerts, static assets)
-▼
+        │
+        │  HTTP requests (GET /readings, GET /alerts, static assets)
+        ▼
 ┌─────────────────────────────────────────┐
 │              Ktor Backend               │
 │                                         │
-│  Routing.kt  ──►  Routes (per feature)  │
+│  Routing.kt  ──►  Routes (per feature) │
 │                        │                │
 │                        ▼                │
 │               Services layer            │
@@ -53,9 +54,10 @@ Browser (Tom / Priya / Sipho / Dr. Sarah)
 │            DatabaseConfig + ORM         │
 │           (Exposed, H2 / PostgreSQL)    │
 │                                         │
-│  resources/static/  ──►  HTML pages     │
+│  resources/static/  ──►  HTML pages    │
 │  (served by Ktor as static assets)      │
 └─────────────────────────────────────────┘
+```
 
 No frontend page builds its own data layer. P5 (portal) reuses P3's `/readings` and
 `/alerts` endpoints — this is enforced in PR review and is recorded as a risk mitigation in
