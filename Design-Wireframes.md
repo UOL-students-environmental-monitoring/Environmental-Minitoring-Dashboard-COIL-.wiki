@@ -29,6 +29,8 @@ Initial direction:
 - Dropdown-driven filtering for parameter selection and timeframe comparison (7 days vs 30 days)
 - Graph-first layout designed to support historical analysis and pattern recognition without cluttering the interface
 
+User Story: This directly links to user story 1, Tom. Explained in image.
+
 ### v1
 
 This is the first trends wireframe for the main trends page.
@@ -40,6 +42,8 @@ Initial direction:
 - Focused trends dashboard showing livestock activity and environmental monitoring over time
 - Dropdown-driven filtering for parameter selection and timeframe comparison (7 days vs 30 days)
 - Graph-first layout designed to support historical analysis and pattern recognition without cluttering the interface
+
+User Story: This directly links to user story 3, Priya. Explained in image.
 
 ### v2
 
@@ -53,7 +57,7 @@ Initial direction:
 - Supports dynamic parameter selection and 7/30-day timeframe comparisons
 - Able to download readings in preferred format, CSV or HTML
 
-User Story: This directly links to user story 6.
+User Story: This directly links to user story 6, Priya. Explained in image.
 
 ## Every Wireframe Should Explain
 
