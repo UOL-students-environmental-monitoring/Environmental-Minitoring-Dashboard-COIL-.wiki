@@ -202,6 +202,143 @@ The tester was given free, unguided use of the Trends page for 5 minutes with no
 
 This test revealed redundancies in UI that are very easy to miss and that the client always comes first. If the UI is not attracting customers, then its useability is pointless. In further iterations I will be ensuring the CSS aspect of the webpage abides by WAVE rules and is constantly checked by an external.
 
+# Alerts Page - Tests
+**Tool used:** WAVE Evaluation Tool (browser extension)  
+**Page tested:** Alerts (`/alerts`) version 1
+**Tested by:** P1
+**Date tested** 07/05/2026
+**Standard tested against:** WCAG 2.1
+
+---
+
+## Test Run 1 - Alerts Page, pre-fix
+
+**URL Tested:** 'http://localhost:8080/alerts'
+**Server state:** Running locally with seeded database
+
+---
+## Results Summary
+### 3 issues detected - all to do with contrast requirements
+### "Elements must meet minimum colour contrast requirements"
+* This means that alerts page has 3 elements that do not contrast enough against background colour
+* This makes it difficult for people with visual impairments, directly affecting Tom (an older farmer)
+* This will also affect Sipho as he will be reading this information as night
+
+## Specific errors found from findings
+1. Contrast error, --text-secondary, WCAG Level AA, the secondary text of the alerts page is not distinguished enough from it's background
+2. Contrast error, --text-muted, WCAG Level AA, the muted grey text was too light to stand out of the background
+
+###  These 2 contrast errors created the 3 issues.
+### The text secondary issue meant that:
+* The Alerts Page did not meet the WCAG AA Standard of a 4.5:1 ratio from text to background
+
+### The text-muted issue meant that the muted grey used for:
+* timestamps and siteID's was not dark enough for users to see clearly
+
+## Screenshot Pre-fix
+
+
+
+## Fixes To Apply
+
+### Fix 1 - Change text-secondary so that meets requirements to stand out from background
+Colour changed to a darker colour
+
+**Before:**
+```html
+--text-secondary #6b6860;
+```
+
+**After:**
+```html
+--text-secondary: #4a4845;
+```
+
+### Fix 2 - Change text-muted to a darker colour
+This will allow Timestamps and siteID's to be more visible meeting WCAG requirements
+
+**Before:**
+```html
+--text-muted #9e9b94;
+```
+
+**After:**
+```html
+--text-muted: #6b6860;
+```
+
+
+## Test Run 2 - Alerts Page, After fix was implemented
+
+**URL tested:** `http://localhost:8080/Alerts`  
+ 
+### Results Summary
+ 
+| Category | Count |
+|---|---|
+| 🔴 Errors (Level A) | 0 |
+| 🔴 Contrast Errors | 0 |
+| 🟡 Alerts | Last 30/ most recent 30 |
+
+### Screenshot - Post-fix
+
+
+> ✅ Zero Level A errors confirmed - ALerts page cleared for merge to test/main.
+
+---
+
+## UX External Test — Alerts Page (v1)
+
+| Field | Detail |
+|---|---|
+| **Tool used** | Free-use UX Testing (external tester) |
+| **Page tested** | Alerts (`/alerts`) — version 1 |
+| **Tested by** | Anonymous |
+| **Date** | 07/05/2026 |
+| **Duration** | 5 minutes |
+
+### Procedure
+
+The tester was given free, unguided use of the Alerts page for 5 minutes with no prior
+instructions or prompts. No tasks were set — the goal was to observe natural interaction 
+behaviour and collect unprompted feedback.
+
+### Tester Feedback
+
+> "The page is functional and I can choose specific data between herds. The menus are very
+easy to use"
+
+### Issues Identified
+
+> "The Alerts Page does not match the same style as the Dashboard and Trends Page which overall
+is unorganised"
+
+### Webpage at time of Test
+
+
+
+### Actions taken
+### Font-family and font-mono were changed to the same as the Dashboard and Trends page,
+    this was done so they all match, pages now become organised as the user recommended
+
+### Webpage after the time of test
+
+
+### Reflection
+
+This test revealed problems between the pages in the app, for an app to merge and become as one to the user,
+they must match in style, this can be a common mistake as say for example a small miscommunication between me and my
+team mates, could cause the website to look unappealing. If the app does not look good to the users, it will
+not attract people, so it's useability or effectiveness becomes useless. In further development, I will be
+ensuring that the aspects of my page does not arise any issues when tested by WAVE and can be tested by an
+external client.
+
+
+
+
+
+
+
 
 
 
