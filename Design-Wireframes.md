@@ -1,4 +1,4 @@
-![alt](url)![alt](url)# Wireframes
+# Wireframes
 
 This page tracks the visual thinking behind each major screen. Old versions should stay visible so we can show how the interface improved, not pretend the first draft was perfect.
 
@@ -33,7 +33,19 @@ Initial direction:
 
 This is the first trends wireframe for the main trends page.
 
-![alt](file:///C:/Users/knngu/OneDrive/Documents/Python%20projects/Year%202%20Final%20Project/Personas,%20Wireframes%20and%20Diagrams/Screenshot%202026-05-08%20141659.png)
+![alt](url)
+
+Initial direction:
+
+- Top-level dashboard layout with the main monitoring view visible immediately
+- Space for key livestock status information without overloading the page
+- A base structure that could later be tightened after implementation and UX feedback
+
+### v2
+
+This is the second trends wireframe for the main trends page.
+
+![alt](url)
 
 Initial direction:
 
@@ -46,6 +58,8 @@ Initial direction:
 - Colour choices and contrast reasoning
 - Keyboard navigation notes
 - Font sizing choices
+<img width="1564" height="620" alt="Screenshot 2026-05-08 141659" src="https://github.com/user-attachments/assets/40022bac-e128-4202-847e-b9108ba05d77" />
+
 - Severity placement for alerts
 - Interaction reasoning where a screen has filters or exports
 
