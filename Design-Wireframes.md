@@ -59,6 +59,18 @@ Initial direction:
 
 User Story: This directly links to user story 6, Priya. Explained in image.
 
+### v2
+
+This is the second dashboard wireframe revision for the main landing page.
+
+![Dashboard wireframe v2](V2 wireframe.png)
+
+What changed:
+
+- Updated the dashboard layout with the newer `v2` wireframe revision
+- Kept the original `v1` visible so the design history stays intact
+- Captured the next iteration in the same place so later feedback can be compared properly
+
 ## Every Wireframe Should Explain
 
 - Colour choices and contrast reasoning
