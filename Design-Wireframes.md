@@ -25,11 +25,25 @@ This is the first dashboard wireframe for the main landing page.
 
 Initial direction:
 
-- Focused trends dashboard showing livestock activity and environmental monitoring over time
-- Dropdown-driven filtering for parameter selection and timeframe comparison (7 days vs 30 days)
-- Graph-first layout designed to support historical analysis and pattern recognition without cluttering the interface
+- Top-level dashboard layout with the main monitoring view visible immediately
+- Space for key livestock status information without overloading the page
+- A base structure that could later be tightened after implementation and UX feedback
 
 User Story: This directly links to user story 1, Tom. Explained in image.
+
+### v2
+
+This is the second dashboard wireframe revision for the main landing page.
+
+![Dashboard wireframe v2](V2 wireframe.png)
+
+What changed:
+
+- Updated the dashboard layout with the newer `v2` wireframe revision
+- Kept the original `v1` visible so the design history stays intact
+- Captured the next iteration in the same place so later feedback can be compared properly
+
+## Historical Trends
 
 ### v1
 
@@ -58,18 +72,6 @@ Initial direction:
 - Able to download readings in preferred format, CSV or HTML
 
 User Story: This directly links to user story 6, Priya. Explained in image.
-
-### v2
-
-This is the second dashboard wireframe revision for the main landing page.
-
-![Dashboard wireframe v2](V2 wireframe.png)
-
-What changed:
-
-- Updated the dashboard layout with the newer `v2` wireframe revision
-- Kept the original `v1` visible so the design history stays intact
-- Captured the next iteration in the same place so later feedback can be compared properly
 
 ## Alerts Panel
 
