@@ -71,6 +71,32 @@ What changed:
 - Kept the original `v1` visible so the design history stays intact
 - Captured the next iteration in the same place so later feedback can be compared properly
 
+## Alerts Panel
+
+### v1
+
+This is the first alerts wireframe for the alerts page.
+
+![Alerts wireframe v1](alerts v1.jpeg)
+
+Initial direction:
+
+- A dedicated alerts view focused on surfacing urgent livestock and environmental issues clearly
+- Severity-first layout so the highest-risk items stand out without forcing extra clicks
+- A simple structure that can be refined later using UX feedback and implementation constraints
+
+### v2
+
+This is the second alerts wireframe revision for the alerts page.
+
+![Alerts wireframe v2](alerts v2.jpeg)
+
+What changed:
+
+- Updated the alerts page layout with the newer `v2` wireframe revision
+- Kept the original `v1` visible so the progression between drafts stays clear
+- Recorded the revised version in the same page so later design feedback has proper context
+
 ## Every Wireframe Should Explain
 
 - Colour choices and contrast reasoning
