@@ -4,11 +4,11 @@ Copy
 # API Reference
  
 This page records every endpoint the frontend depends on. If these contracts drift quietly,
-the dashboard and portal will break in ways that are hard to diagnose and expensive to fix.
+the dashboard and portal will break in ways that are awkward to diagnose and expensive to fix.
  
-All endpoints are implemented in the Ktor backend. The frontend communicates exclusively
-through these endpoints — no component builds its own data layer. This is enforced in PR
-review and documented as a risk mitigation in the README.
+All endpoints are implemented in the Ktor backend. The frontend communicates only through
+these endpoints — no component builds its own data layer. This is enforced in PR review and
+documented as a risk mitigation in the README.
  
 Related pages:
 - [`Requirements/Data-Model`](../Requirements/Data-Model) — field definitions for all response shapes
@@ -56,7 +56,7 @@ GET /readings?site=yorkshire-herd-a&from=2025-04-24T00:00:00Z&to=2025-05-01T23:5
 ```
  
 **Empty result:** Returns `[]` — not a 404. An empty result for a valid site with no
-readings in the requested range is not an error.
+readings in the requested range is a valid response, not an error.
  
 **Error responses:**
  
@@ -69,7 +69,7 @@ readings in the requested range is not an error.
 | `500` | Unexpected server error | `{ "error": "internal server error" }` — no stack trace exposed |
  
 **Persona justification:**
-- Tom needs the most recent reading per site on dashboard load — P1 calls this with no date
+- Tom needs the most recent reading per site when the dashboard loads — P1 calls this with no date
   range to get the latest record
 - Priya needs filtered historical exports — P5 calls this with `from` and `to` to populate
   the reporting portal
@@ -124,7 +124,7 @@ by showing "No active alerts."
 | `500` | Unexpected server error | `{ "error": "internal server error" }` — no stack trace exposed |
  
 **Persona justification:**
-- Sipho needs all CRITICAL alerts visible immediately — P4 alerts page calls this with no
+- Sipho needs all CRITICAL alerts visible immediately — the P4 alerts page calls this with no
   filters on load, sorted CRITICAL first
 - Dr. Sarah needs health-only filtering — P4 alerts page calls this with `type=low_activity`
   when the health filter is active
@@ -159,7 +159,7 @@ No parameters required.
 |---|---|---|
 | `500` | Unexpected server error | `{ "error": "internal server error" }` |
  
-**Note:** This endpoint is used to populate filter dropdowns on page load. It must respond
+**Note:** This endpoint is used to populate filter dropdowns on page load. It needs to respond
 quickly — no heavy joins or aggregations.
  
 ---
@@ -175,7 +175,7 @@ Serves static frontend assets directly through Ktor from `resources/static/`.
 | `/alerts.html` | Alert log — full alert history, severity and type filters | P4 |
 | `/portal.html` | Reporting portal — cross-site summaries, CSV export | P5 |
  
-No dynamic routing is involved. All page logic runs in the browser via vanilla JS calling
+No dynamic routing is involved. All page logic runs in the browser through vanilla JS calling
 the endpoints above.
  
 ---
@@ -211,9 +211,9 @@ These rules are agreed across all team members and enforced in PR review:
 | v3 | Added `type` filter to `GET /alerts` | Dr. Sarah persona review identified need to filter by alert type independently of severity | Week 4 |
 | v4 | Added `plain_language_message` field to alert response | UX test 1 found that the frontend was constructing copy from raw field names — moved copy responsibility to the backend | Week 4 |
  
-> This version history is kept here rather than in git blame alone so that the reason for
+> This version history is kept here rather than relying on git blame alone so the reason for
 > each change is visible without reading commit messages. Old versions of the contract are
-> not deleted — they are recorded here so the evolution of the API is auditable.
+> not deleted — they are recorded here so the evolution of the API stays auditable.
  
 ---
  

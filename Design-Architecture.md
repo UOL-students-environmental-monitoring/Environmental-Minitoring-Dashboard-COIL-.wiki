@@ -1,7 +1,7 @@
 # Architecture and Class Diagram
 
-The system is small enough that the architecture should stay understandable. If we need a wall
-of explanation to describe the flow, the design is probably drifting.
+The system is small enough that the architecture should stay easy to follow. If it takes a wall
+of explanation to describe the flow, the design is probably starting to drift.
 
 This page documents the overall structural shape of the system, the responsibilities of each
 major class, the decisions that shaped that structure, and the version history of the class
@@ -22,11 +22,11 @@ The system follows a **layered server-rendered architecture**:
 - No component except P3's backend layer touches the database directly — all data access
   goes through the service layer
 
-This pattern was chosen deliberately over a separate frontend framework (e.g. React + separate
-dev server) because it reduces operational complexity, avoids a build pipeline, and keeps the
-whole system deployable as a single Ktor JAR. The trade-off is that the frontend has no
-component model — this was acceptable given the scope and the team's familiarity with
-vanilla JS.
+This pattern was chosen deliberately over a separate frontend framework (for example React with
+a separate dev server) because it reduces operational complexity, avoids a build pipeline, and
+keeps the whole system deployable as a single Ktor JAR. The trade-off is that the frontend has
+no component model, but that was acceptable for the project scope and the team's familiarity
+with vanilla JS.
 
 The decision is recorded in [`Design/Tech-Decisions`](../Design/Tech-Decisions).
 
@@ -60,7 +60,7 @@ Browser (Tom / Priya / Sipho / Dr. Sarah)
 ```
 
 No frontend page builds its own data layer. P5 (portal) reuses P3's `/readings` and
-`/alerts` endpoints — this is enforced in PR review and is recorded as a risk mitigation in
+`/alerts` endpoints — this is enforced in PR review and recorded as a risk mitigation in
 the README.
 
 ---
@@ -118,16 +118,16 @@ the README.
 
 `routes/` depends on `services/`. `services/` depends on `models/` and `database/`. Nothing
 in `models/` or `database/` depends on `routes/` or `services/`. This one-way dependency
-keeps the layer separation clean and makes unit testing services without a running HTTP server
-straightforward.
+keeps the layer separation clean and makes it straightforward to unit test services without a
+running HTTP server.
 
 ---
 
 ## Data Flow: Reading Ingestion
 
 The following sequence shows what happens when a new reading arrives, from receipt to alert
-evaluation. This is the most important flow in the system — getting it right is what makes
-the dashboard, alert panel, and trend charts all work correctly.
+evaluation. This is the most important flow in the system — if this goes wrong, the dashboard,
+alert panel, and trend charts all become unreliable.
 
 ```text
 1. POST /readings  →  Routing.kt  →  ReadingsRoute
@@ -144,7 +144,7 @@ the dashboard, alert panel, and trend charts all work correctly.
 
 **Why validation runs before storage:** A reading that fails validation must not reach the
 database or the alert engine. If bad data were stored first and rejected later, it would
-create inconsistency between the database state and the error response. Validation-first was
+create a mismatch between the database state and the error response. Validation-first was
 an explicit design decision agreed between P3 and P4 in Week 2.
 
 ---
@@ -152,7 +152,7 @@ an explicit design decision agreed between P3 and P4 in Week 2.
 ## Cross-Team Coordination Points
 
 The P3/P4 boundary is the most important coordination point in the codebase. These are the
-explicit contracts that must not change without both teams agreeing:
+explicit contracts that must not change unless both teams agree:
 
 | Contract | Owner | Consumer | What must stay stable |
 |---|---|---|---|
@@ -161,8 +161,8 @@ explicit contracts that must not change without both teams agreeing:
 | `GET /readings` response shape | P3 | P2 (charts), P5 (portal) | JSON field names must match data model |
 | `GET /alerts` response shape | P4 | P1 (alert panel), P5 (portal) | JSON field names, severity field values |
 
-If any of these change, the change must be noted in the API Reference and communicated to all
-consumers before merging.
+If any of these change, the update must be recorded in the API Reference and communicated to
+all consumers before merging.
 
 ---
 
@@ -170,25 +170,25 @@ consumers before merging.
 
 ### Why a service layer rather than logic in routes
 
-Putting business logic directly in route handlers makes it impossible to unit test without
-spinning up a full HTTP server. By keeping `ValidationService` and `AlertEngine` as plain
-Kotlin classes with no Ktor dependency, they can be tested with standard JUnit tests against
-in-memory inputs. This was a deliberate decision made in Week 1 and has not changed.
+Putting business logic directly in route handlers makes unit testing difficult without spinning
+up a full HTTP server. By keeping `ValidationService` and `AlertEngine` as plain Kotlin
+classes with no Ktor dependency, they can be tested with standard JUnit tests against
+in-memory inputs. This was a deliberate Week 1 decision and has not changed.
 
 ### Why static HTML rather than a frontend framework
 
 Evaluated options included React (separate dev server, build step required), Vue (similar
 overhead), and vanilla HTML/JS served by Ktor (no build step, single deployable). Given the
 team's scope and the five-week timeline, the overhead of a frontend build pipeline was not
-justified. Chart.js via CDN provides sufficient charting capability for the requirements.
+worth it. Chart.js via CDN provides enough charting capability for the requirements.
 See [`Design/Tech-Decisions`](../Design/Tech-Decisions) for the full evaluation.
 
 ### Why H2 in development and PostgreSQL in production
 
-H2 runs in-memory with no installation — it makes local development and CI fast. PostgreSQL
-provides durability and is the standard for production deployments. Exposed ORM abstracts
-over both with the same query syntax. The switch between environments is handled by
-environment variable in `DatabaseConfig`. See [`Design/Storage-Justification`](../Design/Storage-Justification).
+H2 runs in-memory with no installation, which keeps local development and CI fast. PostgreSQL
+provides durability and is the standard choice for production deployments. Exposed ORM
+abstracts over both with the same query syntax. The switch between environments is handled by
+an environment variable in `DatabaseConfig`. See [`Design/Storage-Justification`](../Design/Storage-Justification).
 
 ---
 

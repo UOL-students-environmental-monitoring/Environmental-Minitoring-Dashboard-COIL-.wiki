@@ -4,9 +4,9 @@ Alerts are only useful if a person can understand them quickly under pressure. T
 presentation, wording, and filtering — not the threshold logic itself, which lives in
 [`Requirements/Alert-Rules`](../Requirements/Alert-Rules).
 
-The decisions here are driven by two primary personas: Sipho, who needs the fastest possible
-response to security events, and Dr. Sarah, who needs to isolate health signals from security
-noise. Every design decision on this page is traceable to one of those two needs.
+The decisions here are driven by two main personas: Sipho, who needs the fastest possible
+response to security events, and Dr. Sarah, who needs to separate health signals from security
+noise. Every design decision on this page traces back to one of those two needs.
 
 ---
 
@@ -21,9 +21,9 @@ noise. Every design decision on this page is traceable to one of those two needs
 ### Why colour is not used alone
 
 WCAG 1.4.1 (Use of Colour) requires that colour is not the only visual means of conveying
-information. All severity levels therefore combine colour with an icon and a text label. This
-also serves Sipho's night-use case — a screen at low brightness in the dark must still
-communicate severity unambiguously.
+information. For that reason, every severity level combines colour with an icon and a text
+label. This also supports Sipho's night-use case — a dim screen in the dark still needs to
+communicate severity clearly.
 
 The implementation in `alerts.html` uses `.alert-card.critical`, `.alert-card.warning`, and
 `.alert-card.normal` CSS classes. Each class applies both a colour variable (`--danger`,
@@ -48,8 +48,8 @@ agreed between P1 and P4 during Week 2 integration planning.
 ### Empty state
 
 When there are no active alerts, the panel must display a clear message — "No active alerts"
-— rather than being blank. A blank panel is ambiguous: it could mean no alerts, or it could
-mean the data failed to load. This is tested in the P4 integration tests.
+— rather than being left blank. A blank panel is ambiguous: it could mean there are no alerts,
+or it could mean the data failed to load. This is tested in the P4 integration tests.
 
 ---
 
@@ -76,8 +76,8 @@ with a justification.
 ## Plain-Language Copy
 
 The copy below is the canonical wording for each alert type. It was written with Tom and
-Sipho as the primary audience — plain, direct, and telling the user what to do rather than
-just what happened. Dr. Sarah's filtering need is addressed separately (see below).
+Sipho as the primary audience — plain, direct, and focused on what the user should do rather
+than only what happened. Dr. Sarah's filtering need is handled separately (see below).
 
 ### `alert_geofence` — Geofence Breach
 
@@ -96,8 +96,9 @@ not have to click through to a detail view to find out where to go.
 | `CRITICAL` | A sudden movement spike has been detected at **{site}**. This may indicate a predator threat or disturbance. Check the area immediately. GPS: **{lat}, {lon}**. |
 
 **Rationale:** Flee events are always CRITICAL — there is no WARNING tier for a panic event.
-The copy is written to communicate urgency without causing panic in the reader. It tells Sipho
-what the system detected and what it might mean, without asserting certainty.
+The copy is written to communicate urgency without alarming the reader unnecessarily. It tells
+Sipho what the system detected and what it might mean, without pretending the system knows more
+than it does.
 
 ### `alert_low_activity` — Low Activity
 
@@ -108,8 +109,8 @@ what the system detected and what it might mean, without asserting certainty.
 
 **Rationale:** The copy links directly to Dr. Sarah's workflow — it uses the word
 "veterinary" deliberately and points her toward the trends view for context. Raw
-`accel_mag_g` values are not shown in the copy; they are available in the trend chart if
-she wants them.
+`accel_mag_g` values are not shown in the copy; if she needs them, they are available in
+the trend chart.
 
 ---
 
@@ -118,7 +119,7 @@ she wants them.
 ### Sipho Nkosi — Security response
 
 Sipho is the primary user of the alerts page during high-urgency events. His requirements
-drive the following specific design decisions:
+drive the following design decisions:
 
 - CRITICAL alerts are sorted to the top of the list on page load — sort order is
   `CRITICAL → WARNING → NORMAL`, then by timestamp descending within each group
@@ -136,8 +137,8 @@ the CRITICAL card design.
 
 ### Dr. Sarah van de Merwe — Health monitoring
 
-Dr. Sarah's primary frustration is security events obscuring health signals. Her requirements
-drive the following:
+Dr. Sarah's main frustration is security events getting in the way of health signals. Her
+requirements drive the following:
 
 - An alert type filter is available on the alerts page: `All` / `Low Activity` / `Geofence`
   / `Flee` — independently selectable
@@ -152,7 +153,7 @@ drive the following:
 
 ## Accessibility Requirements
 
-These requirements apply to the alert panel and were verified using axe DevTools each sprint.
+These requirements apply to the alert panel and were checked using axe DevTools each sprint.
 Results are logged in [`Testing/Accessibility-Log`](../Testing/Accessibility-Log).
 
 | Requirement | WCAG criterion | Implementation |

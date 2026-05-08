@@ -1,8 +1,8 @@
 # Personas
 
-These are the people the system is really for. If a feature looks clever but does not help one of these people make a better or faster decision, it is probably noise.
+These are the people the system is actually being built for. If a feature looks clever but does not help one of these people make a better or faster decision, it is probably noise.
 
-Every significant design decision in this project — layout, alert severity language, filter options, export format — should be traceable back to one of these personas. Links to the job stories and user stories derived from each persona are included at the bottom of each profile.
+Every significant design decision in this project — layout, alert severity language, filter options, export format — should trace back to one of these personas. Links to the job stories and user stories derived from each persona are included at the bottom of each profile.
 
 ---
 
@@ -22,7 +22,7 @@ Every significant design decision in this project — layout, alert severity lan
 
 ### Context of use
 
-Tom is rarely at a desk. He checks the system while walking between fields, during feeding rounds, and occasionally in low light early in the morning. He needs to understand the state of the herd in under ten seconds. If the interface requires reading, scrolling, or interpreting raw numbers, he will not use it.
+Tom is rarely at a desk. He checks the system while walking between fields, during feeding rounds, and sometimes in low light early in the morning. He needs to understand the state of the herd in under ten seconds. If the interface makes him read, scroll, or interpret raw numbers, he will stop using it.
 
 ### What Tom needs
 
@@ -77,7 +77,7 @@ The dashboard must surface the overall herd status immediately on load, without 
 
 ### Context of use
 
-Priya spends her days moving between farms and writing reports for agricultural bodies and insurers. She needs to be able to pull up trend data for any site quickly, compare across sites, and export data in a format she can use in external reports. She does not want to manually copy readings from a screen — that is work the system should save her from doing.
+Priya spends her days moving between farms and writing reports for agricultural bodies and insurers. She needs to be able to pull up trend data for any site quickly, compare sites easily, and export data in a format she can use in external reports. She does not want to manually copy readings from a screen — that is exactly the kind of work the system should remove.
 
 ### What Priya needs
 
@@ -133,7 +133,7 @@ The trends view and reporting portal must support filtering by site and date ran
 
 ### Context of use
 
-Sipho is responsible for the physical security of the farm and surrounding community. He is often outdoors at night, operating under low-light conditions and needing to respond fast. When a geofence breach or flee event triggers, every second he spends navigating the interface is a second not spent responding. He needs the critical information — what happened, where — to be immediately visible without any configuration or exploration.
+Sipho is responsible for the physical security of the farm and the surrounding community. He is often outdoors at night, working in low-light conditions and needing to respond fast. When a geofence breach or flee event triggers, every second spent navigating the interface is a second not spent responding. He needs the critical information — what happened and where — to be visible straight away, with no setup or digging around.
 
 ### What Sipho needs
 
@@ -152,7 +152,7 @@ Sipho is responsible for the physical security of the farm and surrounding commu
 
 ### What the system must do for Sipho
 
-The alerts page must present CRITICAL severity events at the top, in a visually distinct style that does not require colour alone to communicate urgency (WCAG 1.4.1). Geofence and flee alerts must include the site name and, where possible, the GPS coordinates of the relevant animal. The interface must function in low-light conditions — dark mode or high-contrast mode is a design requirement, not a preference.
+The alerts page must present CRITICAL severity events at the top, in a visually distinct style that does not rely on colour alone to communicate urgency (WCAG 1.4.1). Geofence and flee alerts must include the site name and, where possible, the GPS coordinates of the relevant animal. The interface must work properly in low-light conditions — dark mode or high-contrast mode is a design requirement, not a nice-to-have.
 
 ### Design implications
 
@@ -191,7 +191,7 @@ The alerts page must present CRITICAL severity events at the top, in a visually 
 
 ### Context of use
 
-Dr. Sarah is rarely at a desk. She works from her tablet while travelling between farms, reviewing data before an on-site visit so she can form a baseline before she arrives. She thinks in terms of patterns and baselines, not single events. A one-off low-activity reading might be noise; five consecutive low-activity readings during daytime hours is a clinical signal. She needs the system to help her see that difference without having to pull raw data and calculate it herself.
+Dr. Sarah is rarely at a desk. She works from her tablet while travelling between farms, reviewing data before an on-site visit so she can build a baseline before she arrives. She thinks in patterns and baselines, not single events. One low-activity reading might be noise; five consecutive low-activity readings during daytime hours is a clinical signal. She needs the system to help her see that distinction without forcing her to pull raw data and work it out herself.
 
 ### What Dr. Sarah needs
 
@@ -259,4 +259,3 @@ The trends view must support filtering by metric type (activity vs temperature),
 - [`Design/Wireframes`](../Design/Wireframes)
 - [`Testing/UX-Tests`](../Testing/UX-Tests)
 - [`Testing/Accessibility-Log`](../Testing/Accessibility-Log)
-

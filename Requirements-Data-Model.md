@@ -2,9 +2,9 @@
 
 ## Overview
 
-All sensor readings share one core shape. This contract is the foundation everything else depends on — the dashboard, alert engine, trend charts, and reporting portal all consume the same `LivestockReading` structure. Keeping it stable means any change here has consequences across the whole system, so changes to this model are versioned and justified below.
+All sensor readings share one core shape. This contract sits underneath everything else in the system — the dashboard, alert engine, trend charts, and reporting portal all consume the same `LivestockReading` structure. Keeping it stable matters because any change here ripples across the whole system, so changes to this model are versioned and justified below.
 
-The data originates from a realistic synthetic dataset representing 90 days of livestock sensor readings across multiple farm sites in the Eastern Cape, recorded at 15-minute intervals with approximately 5% dropout simulating LoRa packet loss.
+The data comes from a realistic synthetic dataset representing 90 days of livestock sensor readings across multiple farm sites in the Eastern Cape, recorded at 15-minute intervals with approximately 5% dropout to simulate LoRa packet loss.
 
 ---
 
@@ -26,13 +26,13 @@ The data originates from a realistic synthetic dataset representing 90 days of l
 
 ### Field type note
 
-Alert flags are stored as integers (`0`/`1`) in the dataset rather than booleans. The backend maps these to Kotlin `Boolean` values on ingestion. See [`Design/Architecture`](../Design/Architecture) for the `LivestockReading` data class definition.
+Alert flags are stored as integers (`0`/`1`) in the dataset rather than booleans. The backend maps them to Kotlin `Boolean` values during ingestion. See [`Design/Architecture`](../Design/Architecture) for the `LivestockReading` data class definition.
 
 ---
 
 ## Why These Fields Exist
 
-Each field was chosen because it directly serves at least one stakeholder need identified during COIL requirements gathering. Fields were not included speculatively.
+Each field exists because it directly supports at least one stakeholder need identified during COIL requirements gathering. Nothing here was added speculatively.
 
 | Field | Stakeholder need | Persona |
 |---|---|---|
@@ -50,7 +50,7 @@ Each field was chosen because it directly serves at least one stakeholder need i
 
 ## Validation Rules
 
-Validation is enforced server-side in the data ingestion layer (P3) so that bad data cannot propagate silently into the alert engine, dashboard, or reporting portal. Each rule has a corresponding unit test — see [`Testing/Test-Setup`](../Testing/Test-Setup).
+Validation is enforced server-side in the data ingestion layer (P3) so bad data cannot quietly spread into the alert engine, dashboard, or reporting portal. Each rule has a corresponding unit test — see [`Testing/Test-Setup`](../Testing/Test-Setup).
 
 | Rule | Behaviour | HTTP response |
 |---|---|---|
@@ -66,7 +66,7 @@ Validation is enforced server-side in the data ingestion layer (P3) so that bad 
 
 ### Boundary behaviour
 
-Values exactly at a range boundary (e.g. `accel_mag_g = 0.0`, `latitude = -90.0`) are accepted. This is explicitly tested — see sprint plan Week 2 unit tests for P3.
+Values exactly at a range boundary (for example `accel_mag_g = 0.0` or `latitude = -90.0`) are accepted. This is explicitly tested — see the Week 2 unit tests for P3 in the sprint plan.
 
 ---
 
@@ -88,7 +88,7 @@ LivestockReading
                           supports cross-site summaries, date filters, CSV export
 ```
 
-No component builds its own data layer. All reads go through P3's API endpoints. This was a deliberate scope decision to prevent logic duplication and keep the contract single-source.
+No component builds its own data layer. All reads go through P3's API endpoints. This was a deliberate scope decision to avoid duplicated logic and keep the contract as a single source of truth.
 
 ---
 
@@ -101,7 +101,7 @@ No component builds its own data layer. All reads go through P3's API endpoints.
 
 ### v1 → v2 change note
 
-After integrating the alert engine in Week 3, it became clear that storing alert events separately from raw readings was necessary. Embedding alert history in the readings table would have made querying the alert log for a specific site or severity impractical. A separate `AlertEvent` table was added. The `LivestockReading` schema itself was not changed — backwards compatibility was maintained.
+After the alert engine was integrated in Week 3, it became clear that alert events needed to be stored separately from raw readings. Folding alert history into the readings table would have made it impractical to query the alert log by site or severity. A separate `AlertEvent` table was added. The `LivestockReading` schema itself did not change, so backwards compatibility was preserved.
 
 > **Note:** Old schema versions are never deleted. Version filenames are incremented. The rubric explicitly rewards evidence of incremental change with justification.
 
