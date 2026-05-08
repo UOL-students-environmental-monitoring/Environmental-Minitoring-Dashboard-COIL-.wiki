@@ -2,6 +2,8 @@
 
 This page tracks the schema versions rather than pretending the schema appeared fully formed.
 
+COILDb.pdf
+
 ## Diagram Versions
 
 | Version | File | Notes |
