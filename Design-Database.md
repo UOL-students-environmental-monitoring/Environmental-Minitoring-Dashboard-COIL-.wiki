@@ -29,7 +29,7 @@ This third version matches the latest project backend.
 
 <img width="617" height="561" alt="COILDb2" src="https://github.com/user-attachments/assets/99faf69a-4232-491c-ac5e-bbbbff41ec8e" />
 
-## Database Schema: Changes from V1 to V2
+## Database Schema: Changes from V2 to V3
 
 ### Infrastructure_Logs Dropped
 Due to team decisions, we concluded to focus entirely on livestock tracking.
@@ -37,7 +37,7 @@ The `Infrastructure_Logs` table was removed along with all associated columns
 (gate events, fence breach events, vibration sensors).
 
 ### Tables Renamed
-| V1 Name | V2 Name |
+| V2 Name | V3 Name |
 |---|---|
 | `Livestock_Logs` | `LivestockReadings` |
 | `Alert_History` | `AlertsLog` |
@@ -45,7 +45,7 @@ The `Infrastructure_Logs` table was removed along with all associated columns
 Renaming improved clarity whilst uplifting Kotlin naming conventions.
 
 ### Derived Columns Added to LivestockReadings
-The following columns did not exist in V1 and are now explicit in V2:
+The following columns did not exist in V2 and are now explicit in V3:
 
 | Column | Description |
 |---|---|
