@@ -19,6 +19,10 @@ These stories are useful because they anchor features to moments of use, not abs
 - When a perimeter fence breach is detected at night, I want an immediate alert with location details, so I can dispatch a response quickly.
 - When I am travelling to a farm, I want to filter alerts to health events only, so I can review low-activity flags without wading through security noise.
 - When I need to submit a monthly advisory report, I want to export filtered cross-site data as CSV, so I can include it in formal reporting without manual copying.
+- When I am reviewing a livestock's latest behaviour, I want to switch time-series chart between accel_mag_g and ambient_temperature_c, in order to compare activity and heat stress trends over a 7 or 30-day window before choosing whether to schedule a site visit.
+- When I'm out in the field on my phone between tasks, I want to see single colour-coded status indicators for my herd (NORMAL / WARNING / CRITICAL), so I can acknowledge immediately whether to act without reading any numbers or jargon.
+- When I am travelling to a farm, I want to filter alerts to health events only, so I can identify low-activity flags without going through infrastructure security noise.
+- When I need to submit a monthly advisory report, I want to export filtered cross-site data as CSV, so I can include it in formal reporting without manual copying.
 
 ## Gap To Watch
 
