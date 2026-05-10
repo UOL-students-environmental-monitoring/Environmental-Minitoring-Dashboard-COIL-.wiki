@@ -29,17 +29,43 @@ This third version matches the latest project backend.
 
 <img width="617" height="561" alt="COILDb2" src="https://github.com/user-attachments/assets/99faf69a-4232-491c-ac5e-bbbbff41ec8e" />
 
-What has changed and why?
-Infrastructure_logs was dropped - Due to team decisions we concluded to lean our focus towards livestock tracking entirely.
-Tables were renamed - Livestock_Logs became LivestockReadings and Alert_History became AlertsLog. This improved clarity whilst uplifting kotlin naming conventions.
-Derived columns in LivestockReadings - Columns that did not exist in V1 and V2 are now explicit.
-> - status - the overall NORMAL/WARNING/CRITICAL verdict for that reading
-> - alert_triggered - whether any alert fired
-> - alert_low_activity - specifically flags low movement
-> - alert_geofence - flags when the animal left its zone
-> - alert_flee - flags a high accelerometer spike
-AlertsLog fk - added a foreign key in LivestockReadings from AlertsLog, reading_id. This means every alert can be traced back to the exact sensor reading that caused it.
-trigger_reason column amended - The single vague trigger_reason column was replaced with two more specific columns: parameter (which sensor triggered it, e.g. "flee") and message (a plain-language explanation, e.g. "High acceleration detected"). This is cleaner and easier to display in the UI.
+## Database Schema: Changes from V1 to V2
+
+### Infrastructure_Logs Dropped
+Due to team decisions, we concluded to focus entirely on livestock tracking.
+The `Infrastructure_Logs` table was removed along with all associated columns
+(gate events, fence breach events, vibration sensors).
+
+### Tables Renamed
+| V1 Name | V2 Name |
+|---|---|
+| `Livestock_Logs` | `LivestockReadings` |
+| `Alert_History` | `AlertsLog` |
+
+Renaming improved clarity whilst uplifting Kotlin naming conventions.
+
+### Derived Columns Added to LivestockReadings
+The following columns did not exist in V1 and are now explicit in V2:
+
+| Column | Description |
+|---|---|
+| `status` | Overall NORMAL / WARNING / CRITICAL verdict for that reading |
+| `alert_triggered` | Whether any alert fired |
+| `alert_low_activity` | Specifically flags low movement |
+| `alert_geofence` | Flags when the animal left its zone |
+| `alert_flee` | Flags a high accelerometer spike |
+
+### AlertsLog Foreign Key
+A `reading_id` foreign key was added to `AlertsLog`, referencing `LivestockReadings`.
+This means every alert can be traced back to the exact sensor reading that caused it.
+
+### trigger_reason Amended
+The single vague `trigger_reason` column was replaced with two more specific columns:
+
+| Column | Example Value |
+|---|---|
+| `parameter` | `"flee"` - which sensor triggered the alert |
+| `message` | `"High acceleration detected"` - plain-language explanation for the UI |
 
 
 ## What Each Schema Version Should Make Clear
